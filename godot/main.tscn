@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://bvx3t66o36u1t"]
 
+[ext_resource type="Script" uid="uid://j5uq0im7atle" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Shader" uid="uid://bgnev8jav6x30" path="res://shaders/blur.gdshader" id="1_ig7tw"]
+[ext_resource type="Material" uid="uid://bv2y0768dglva" path="res://shaders/glass.tres" id="2_h2yge"]
+
 [sub_resource type="Environment" id="Environment_7dm0k"]
 background_mode = 1
 
@@ -9,7 +13,14 @@ albedo_color = Color(0, 0.49019608, 1, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
 material = SubResource("StandardMaterial3D_ig7tw")
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_h2yge"]
+material = ExtResource("2_h2yge")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7dm0k"]
+shader = ExtResource("1_ig7tw")
+
 [node name="Main" type="Node3D" unique_id=224850306]
+script = ExtResource("1_h2yge")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=470205873]
 environment = SubResource("Environment_7dm0k")
@@ -20,6 +31,18 @@ environment = SubResource("Environment_7dm0k")
 transform = Transform3D(0.8660254, 0, -0.5, -0.24999999, 0.8660253, -0.43301266, 0.4330127, 0.49999994, 0.7499999, 0, 0, -3)
 mesh = SubResource("BoxMesh_7dm0k")
 
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1510027411]
+transform = Transform3D(0.94252235, 0.14845249, -0.299355, -0.28678823, 0.81915194, -0.49673185, 0.17147616, 0.5540324, 0.81464344, 0, 0, -1.6)
+mesh = SubResource("CapsuleMesh_h2yge")
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=118496990]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1234838714]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1799994435]
+material = SubResource("ShaderMaterial_7dm0k")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
