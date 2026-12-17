@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://bv2y0768dglva"]
 
-[ext_resource type="Shader" uid="uid://b2d4mihj6gksw" path="res://shaders/glass.gdshader" id="1_q2um0"]
+[ext_resource type="Shader" uid="uid://b2d4mihj6gksw" path="res://addons/bluecube_os/shaders/glass.gdshader" id="1_q2um0"]
 
 [resource]
 render_priority = 0

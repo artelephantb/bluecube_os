@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bcxlb6jok3xcm"]
+
+[ext_resource type="Shader" uid="uid://bgnev8jav6x30" path="res://addons/bluecube_os/shaders/blur.gdshader" id="1_yvt1m"]
+
+[resource]
+shader = ExtResource("1_yvt1m")

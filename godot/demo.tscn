@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bvx3t66o36u1t"]
+
+[ext_resource type="Script" uid="uid://dtgieof2torxl" path="res://addons/bluecube_os/viewport.gd" id="3_gxmxl"]
+
+[node name="Demo" type="Control" unique_id=1730148065]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=690101724]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="BluecubeOS" type="SubViewport" parent="SubViewportContainer" unique_id=397547241]
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+script = ExtResource("3_gxmxl")
+metadata/_custom_type_script = "uid://dtgieof2torxl"

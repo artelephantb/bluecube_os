@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dt1dvu3ubmjkg"
-path="res://.godot/imported/cube.glb-c6bf6ebacd621473d1ca4ff4a368b9dc.scn"
+path="res://.godot/imported/cube.glb-ac87da50496557211aa9110a0db424e0.scn"
 
 [deps]
 
-source_file="res://models/cube.glb"
-dest_files=["res://.godot/imported/cube.glb-c6bf6ebacd621473d1ca4ff4a368b9dc.scn"]
+source_file="res://addons/bluecube_os/models/cube.glb"
+dest_files=["res://.godot/imported/cube.glb-ac87da50496557211aa9110a0db424e0.scn"]
 
 [params]
 
@@ -44,7 +44,7 @@ _subresources={
 "materials": {
 "Material": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://shaders/glass.tres",
+"use_external/fallback_path": "res://addons/bluecube_os/shaders/glass.tres",
 "use_external/path": "uid://bv2y0768dglva"
 }
 }

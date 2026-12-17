@@ -1,0 +1,52 @@
+class_name BluecubeOS
+extends SubViewport
+
+
+var primary_color := Color.from_ok_hsl(0.7, 1.0, 0.5, 1.0)
+
+
+var scene := Node3D.new()
+var camera_ref := Camera3D.new()
+
+var environment_ref := WorldEnvironment.new()
+var sun_ref := DirectionalLight3D.new()
+
+var cube_ref := preload('res://addons/bluecube_os/models/cube.glb').instantiate()
+
+var canvas_ref := CanvasLayer.new()
+
+var blur_material := preload('res://addons/bluecube_os/materials/blur.tres')
+var blur_overlay_ref := ColorRect.new()
+
+var music := preload('res://addons/bluecube_os/audio/music/waves.mp3')
+var music_player_ref := AudioStreamPlayer.new()
+
+
+func _ready() -> void:
+	own_world_3d = true
+
+	add_child(scene)
+	scene.add_child(camera_ref)
+
+	environment_ref.environment = Environment.new()
+	environment_ref.environment.background_mode = Environment.BG_COLOR
+	environment_ref.environment.background_color = Color.BLACK
+	scene.add_child(environment_ref)
+
+	scene.add_child(sun_ref)
+
+	cube_ref.position = Vector3(0.0, 0.0, -2.0)
+	scene.add_child(cube_ref)
+
+	scene.add_child(canvas_ref)
+
+	blur_overlay_ref.set_anchors_preset(Control.PRESET_FULL_RECT)
+	blur_overlay_ref.material = blur_material
+	canvas_ref.add_child(blur_overlay_ref)
+
+	music_player_ref.stream = music
+	add_child(music_player_ref)
+	music_player_ref.play()
+
+func _process(delta: float) -> void:
+	cube_ref.rotate(Vector3(0.0, 3.0, 0.3).normalized(), 0.005)
