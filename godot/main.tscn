@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://j5uq0im7atle" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="Shader" uid="uid://bgnev8jav6x30" path="res://shaders/blur.gdshader" id="1_ig7tw"]
 [ext_resource type="Material" uid="uid://bv2y0768dglva" path="res://shaders/glass.tres" id="2_h2yge"]
+[ext_resource type="AudioStream" uid="uid://bfumxoqq2ca6s" path="res://audio/music/waves.mp3" id="4_1bvp3"]
 
 [sub_resource type="Environment" id="Environment_7dm0k"]
 background_mode = 1
@@ -46,3 +47,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="AmbianceMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1570548065]
+stream = ExtResource("4_1bvp3")
+autoplay = true
