@@ -2,23 +2,20 @@
 
 [ext_resource type="Script" uid="uid://j5uq0im7atle" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="Shader" uid="uid://bgnev8jav6x30" path="res://shaders/blur.gdshader" id="1_ig7tw"]
-[ext_resource type="Material" uid="uid://bv2y0768dglva" path="res://shaders/glass.tres" id="2_h2yge"]
 [ext_resource type="AudioStream" uid="uid://bfumxoqq2ca6s" path="res://audio/music/waves.mp3" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://dt1dvu3ubmjkg" path="res://models/cube.glb" id="4_lquwl"]
 
 [sub_resource type="Environment" id="Environment_7dm0k"]
 background_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7dm0k"]
+shader = ExtResource("1_ig7tw")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
 albedo_color = Color(0, 0.49019608, 1, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
 material = SubResource("StandardMaterial3D_ig7tw")
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_h2yge"]
-material = ExtResource("2_h2yge")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7dm0k"]
-shader = ExtResource("1_ig7tw")
 
 [node name="Main" type="Node3D" unique_id=224850306]
 script = ExtResource("1_h2yge")
@@ -27,14 +24,6 @@ script = ExtResource("1_h2yge")
 environment = SubResource("Environment_7dm0k")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=1166712872]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=938290272]
-transform = Transform3D(0.8660254, 0, -0.5, -0.24999999, 0.8660253, -0.43301266, 0.4330127, 0.49999994, 0.7499999, 0, 0, -3)
-mesh = SubResource("BoxMesh_7dm0k")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1510027411]
-transform = Transform3D(0.94252235, 0.14845249, -0.299355, -0.28678823, 0.81915194, -0.49673185, 0.17147616, 0.5540324, 0.81464344, 0, 0, -1.6)
-mesh = SubResource("CapsuleMesh_h2yge")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=118496990]
 
@@ -51,3 +40,10 @@ grow_vertical = 2
 [node name="AmbianceMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1570548065]
 stream = ExtResource("4_1bvp3")
 autoplay = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=938290272]
+transform = Transform3D(0.4330127, 0, -0.24999999, -0.124999985, 0.4330127, -0.21650636, 0.21650632, 0.25, 0.37499997, 0, 5.1619136e-08, -2)
+mesh = SubResource("BoxMesh_7dm0k")
+
+[node name="cube" parent="." unique_id=1011951594 instance=ExtResource("4_lquwl")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0.35355338, 0.8660254, -0.35355338, -0.6123724, 0.5, 0.6123724, 0, 0, -2)
