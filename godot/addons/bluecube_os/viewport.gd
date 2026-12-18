@@ -2,6 +2,9 @@ class_name BluecubeOS
 extends SubViewport
 
 
+const CUBE_ROTATION_SPEED := 4
+
+
 var primary_color := Color.from_ok_hsl(0.7, 1.0, 0.5, 1.0)
 
 var ui_theme := preload('res://addons/bluecube_os/theme.tres')
@@ -16,7 +19,7 @@ var sun_ref := DirectionalLight3D.new()
 
 var cube_ref := preload('res://addons/bluecube_os/models/cube.glb').instantiate()
 enum CubeState {
-	APPEAR, IDLE
+	APPEAR, IDLE, ROTATE_LEFT, ROTATE_RIGHT
 }
 var cube_state: CubeState
 
@@ -94,6 +97,13 @@ func _process(_delta: float) -> void:
 			sound.queue_free()
 			playing_sounds.remove_at(sound_idx)
 
+	if Input.is_action_just_pressed('ui_left'):
+		set_cube_state(CubeState.ROTATE_LEFT)
+		play_sound('menu_select')
+	elif Input.is_action_just_pressed('ui_right'):
+		set_cube_state(CubeState.ROTATE_RIGHT)
+		play_sound('menu_select')
+
 
 func set_cube_state(new_state: CubeState) -> void:
 	cube_state = new_state
@@ -107,14 +117,42 @@ func set_cube_state(new_state: CubeState) -> void:
 			tween.tween_property(cube_ref, 'scale:x', 1.0, 0.2)
 			tween.set_parallel(true)
 			tween.tween_property(cube_ref, 'scale:y', 1.0, 0.5)
-			tween.tween_callback(set_cube_state.bind(CubeState.IDLE))
+			set_cube_state(CubeState.IDLE)
+		CubeState.ROTATE_LEFT:
+			var tween := get_tree().create_tween()
+			tween.set_trans(Tween.TRANS_QUAD)
+			tween.set_parallel(true)
+			tween.tween_property(cube_ref, 'position:y', sin((Time.get_ticks_msec() + CUBE_ROTATION_SPEED * 100) / 5000.0) * 0.1, CUBE_ROTATION_SPEED * 0.1)
+			tween.tween_property(cube_ref, 'rotation:y', deg_to_rad(90.0), CUBE_ROTATION_SPEED * 0.1)
+			tween.tween_property(cube_ref, 'rotation:x', -sin((Time.get_ticks_msec() + CUBE_ROTATION_SPEED * 100) / 10000.0) * 0.1, CUBE_ROTATION_SPEED * 0.1)
+			tween.tween_property(cube_ref, 'rotation:z', 0.0, CUBE_ROTATION_SPEED * 0.1)
+			tween.finished.connect(func():
+				cube_ref.rotation.x = 0.0
+				cube_ref.rotation.y = 0.0
+				cube_ref.rotation.z = sin(Time.get_ticks_msec() / 10000.0) * 0.1
+				set_cube_state(CubeState.IDLE)
+			)
+		CubeState.ROTATE_RIGHT:
+			var tween := get_tree().create_tween()
+			tween.set_trans(Tween.TRANS_QUAD)
+			tween.set_parallel(true)
+			tween.tween_property(cube_ref, 'position:y', sin((Time.get_ticks_msec() + CUBE_ROTATION_SPEED * 100) / 5000.0) * 0.1, CUBE_ROTATION_SPEED * 0.1)
+			tween.tween_property(cube_ref, 'rotation:y', -deg_to_rad(90.0), CUBE_ROTATION_SPEED * 0.1)
+			tween.tween_property(cube_ref, 'rotation:x', sin((Time.get_ticks_msec() + CUBE_ROTATION_SPEED * 100) / 10000.0) * 0.1, CUBE_ROTATION_SPEED * 0.1)
+			tween.tween_property(cube_ref, 'rotation:z', 0.0, CUBE_ROTATION_SPEED * 0.1)
+			tween.finished.connect(func():
+				cube_ref.rotation.x = 0.0
+				cube_ref.rotation.y = 0.0
+				cube_ref.rotation.z = sin(Time.get_ticks_msec() / 10000.0) * 0.1
+				set_cube_state(CubeState.IDLE)
+			)
 
 func process_cube_animation() -> void:
 	match cube_state:
 		CubeState.IDLE:
 			cube_ref.position.y = sin(Time.get_ticks_msec() / 5000.0) * 0.1
 
-			cube_ref.rotation.y = sin(Time.get_ticks_msec() / 5000.0) * 0.2
+			#cube_ref.rotation.y = sin(Time.get_ticks_msec() / 5000.0) * 0.2
 			cube_ref.rotation.z = sin(Time.get_ticks_msec() / 10000.0) * 0.1
 
 func play_sound(sound: String) -> void:
