@@ -15,6 +15,9 @@ const CUBE_START_SPEED := 6
 const APP_SHRINK_GROW_SPEED := 0.3
 
 
+@export var time: Dictionary
+
+
 var primary_color := Color.from_ok_hsl(0.7, 1.0, 0.5, 1.0)
 
 var ui_theme := preload('res://addons/bluecube_os/theme.tres')
@@ -43,8 +46,10 @@ var turn_left_icon_ref := TextureRect.new()
 var turn_right_icon_texture := preload('res://addons/bluecube_os/icons/arrow_right.png')
 var turn_right_icon_ref := TextureRect.new()
 
-var top_bar_ref := PanelContainer.new()
 var app_title_ref := Label.new()
+
+var top_bar_ref := PanelContainer.new()
+var time_label_ref := Label.new()
 
 var blur_material := preload('res://addons/bluecube_os/materials/blur.tres')
 var blur_overlay_ref := ColorRect.new()
@@ -228,8 +233,8 @@ func _ready() -> void:
 	top_bar_ref.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	canvas_ref.add_child(top_bar_ref)
 
-	app_title_ref.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	top_bar_ref.add_child(app_title_ref)
+	time_label_ref.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	top_bar_ref.add_child(time_label_ref)
 
 	blur_overlay_ref.set_anchors_preset(Control.PRESET_FULL_RECT)
 	blur_overlay_ref.material = blur_material
@@ -283,3 +288,9 @@ func process_ui() -> void:
 
 	turn_left_icon_ref.position = Vector2(viewport_size.x / 4.0 - ICON_SIZE * 0.5, viewport_y)
 	turn_right_icon_ref.position = Vector2(3 * (viewport_size.x / 4.0) - ICON_SIZE * 0.5, viewport_y)
+
+	if !time:
+		var time_dict := Time.get_datetime_dict_from_system()
+		time_label_ref.text = '%d:%d, %d/%d/%d' % [time_dict.hour, time_dict.minute, time_dict.year, time_dict.month, time_dict.day]
+	else:
+		time_label_ref.text = '%d:%d, %d/%d/%d' % [time.hour, time.minute, time.year, time.month, time.day]
