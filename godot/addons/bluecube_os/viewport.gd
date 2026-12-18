@@ -4,6 +4,9 @@ extends SubViewport
 
 var primary_color := Color.from_ok_hsl(0.7, 1.0, 0.5, 1.0)
 
+var ui_theme := preload('res://addons/bluecube_os/theme.tres')
+@onready var ui_theme_panel_stylebox := ui_theme.get_stylebox('panel', 'PanelContainer')
+
 
 var scene := Node3D.new()
 var camera_ref := Camera3D.new()
@@ -14,6 +17,9 @@ var sun_ref := DirectionalLight3D.new()
 var cube_ref := preload('res://addons/bluecube_os/models/cube.glb').instantiate()
 
 var canvas_ref := CanvasLayer.new()
+
+var top_bar_ref := PanelContainer.new()
+var game_title_ref := Label.new()
 
 var blur_material := preload('res://addons/bluecube_os/materials/blur.tres')
 var blur_overlay_ref := ColorRect.new()
@@ -39,6 +45,18 @@ func _ready() -> void:
 	scene.add_child(cube_ref)
 
 	scene.add_child(canvas_ref)
+
+	var top_bar_stylebox := ui_theme_panel_stylebox.duplicate()
+	top_bar_stylebox.border_width_left = 0
+	top_bar_stylebox.border_width_right = 0
+	top_bar_stylebox.border_width_top = 0
+	top_bar_ref.add_theme_stylebox_override('panel', top_bar_stylebox)
+	top_bar_ref.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	canvas_ref.add_child(top_bar_ref)
+
+	game_title_ref.text = 'Test Game'
+	game_title_ref.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	top_bar_ref.add_child(game_title_ref)
 
 	blur_overlay_ref.set_anchors_preset(Control.PRESET_FULL_RECT)
 	blur_overlay_ref.material = blur_material

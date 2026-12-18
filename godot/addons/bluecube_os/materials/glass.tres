@@ -1,10 +1,10 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://bv2y0768dglva"]
 
-[ext_resource type="Shader" uid="uid://b2d4mihj6gksw" path="res://addons/bluecube_os/shaders/glass.gdshader" id="1_q2um0"]
+[ext_resource type="Shader" uid="uid://b2d4mihj6gksw" path="res://addons/bluecube_os/shaders/glass.gdshader" id="1_ja37j"]
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_q2um0")
+shader = ExtResource("1_ja37j")
 shader_parameter/color = Color(1, 1, 1, 1)
 shader_parameter/color_coat = 0.0
 shader_parameter/oilyness = 0.5999999865888
