@@ -55,6 +55,7 @@ var apps: Array[App] = []
 var current_app: App
 var app_idx := 0
 
+var turning_cube := false
 
 var had_error := false
 
@@ -123,9 +124,13 @@ func set_cube_state(new_state: CubeState) -> void:
 			tween.set_parallel(true)
 			tween.tween_property(cube_ref, 'scale:y', 1.0, 0.5)
 			set_cube_state(CubeState.IDLE)
+		CubeState.IDLE:
+			turning_cube = false
 		CubeState.ROTATE_LEFT:
 			app_idx -= 1
 			_shrink_then_load_app()
+
+			turning_cube = true
 
 			var tween := get_tree().create_tween()
 			tween.set_trans(Tween.TRANS_QUAD)
@@ -143,6 +148,8 @@ func set_cube_state(new_state: CubeState) -> void:
 		CubeState.ROTATE_RIGHT:
 			app_idx += 1
 			_shrink_then_load_app()
+
+			turning_cube = true
 
 			var tween := get_tree().create_tween()
 			tween.set_trans(Tween.TRANS_QUAD)
@@ -215,6 +222,7 @@ func _process(_delta: float) -> void:
 			playing_sounds.remove_at(sound_idx)
 
 	if had_error: return
+	if turning_cube: return
 
 	if Input.is_action_just_pressed('ui_accept'):
 		music_player_ref.stop()
