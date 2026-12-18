@@ -33,7 +33,11 @@ var sun_ref := DirectionalLight3D.new()
 
 var cube_ref := preload('res://addons/bluecube_os/models/cube.glb').instantiate()
 enum CubeState {
-	ERROR, APPEAR, IDLE, ROTATE_LEFT, ROTATE_RIGHT, STARTING
+	ERROR,
+	APPEAR, DISAPPEAR,
+	IDLE,
+	ROTATE_LEFT, ROTATE_RIGHT,
+	STARTING
 }
 var cube_state: CubeState
 
@@ -133,6 +137,10 @@ func set_cube_state(new_state: CubeState) -> void:
 			cube_ref.scale = Vector3.ONE
 			cube_ref.rotation = Vector3.ZERO
 		CubeState.APPEAR:
+			app_title_ref.show()
+			turn_left_icon_ref.show()
+			turn_right_icon_ref.show()
+
 			cube_ref.scale.x = 0.0
 			cube_ref.scale.y = 0.0
 
@@ -142,6 +150,16 @@ func set_cube_state(new_state: CubeState) -> void:
 			tween.set_parallel(true)
 			tween.tween_property(cube_ref, 'scale:y', 1.0, 0.5)
 			set_cube_state(CubeState.IDLE)
+		CubeState.DISAPPEAR:
+			app_title_ref.hide()
+			turn_left_icon_ref.hide()
+			turn_right_icon_ref.hide()
+
+			var tween := get_tree().create_tween()
+			tween.set_trans(Tween.TRANS_QUAD)
+			tween.tween_property(cube_ref, 'scale:x', 0.0, 0.2)
+			tween.set_parallel(true)
+			tween.tween_property(cube_ref, 'scale:y', 0.0, 0.5)
 		CubeState.IDLE:
 			turning_cube = false
 		CubeState.ROTATE_LEFT:
@@ -205,6 +223,7 @@ func start_app() -> void:
 
 
 func show_menu() -> void:
+	set_cube_state(CubeState.DISAPPEAR)
 	play_sound('menu_open')
 
 
@@ -274,6 +293,7 @@ func _process(_delta: float) -> void:
 
 	if had_error: return
 	if turning_cube: return
+	if cube_state == CubeState.DISAPPEAR: return
 
 	if Input.is_action_just_pressed('ui_accept'):
 		pressed_start.emit(current_app.id)
