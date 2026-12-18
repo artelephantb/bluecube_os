@@ -48,5 +48,12 @@ func _ready() -> void:
 	add_child(music_player_ref)
 	music_player_ref.play()
 
-func _process(delta: float) -> void:
-	cube_ref.rotate(Vector3(0.0, 3.0, 0.3).normalized(), 0.005)
+func _process(_delta: float) -> void:
+	animate_cube()
+
+
+func animate_cube() -> void:
+	cube_ref.position.y = sin(Time.get_ticks_msec() / 5000.0) * 0.1
+
+	cube_ref.rotation.y = sin(Time.get_ticks_msec() / 5000.0) * 0.2
+	cube_ref.rotation.z = sin(Time.get_ticks_msec() / 10000.0) * 0.1
