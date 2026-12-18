@@ -7,6 +7,6 @@ extends Control
 
 
 func _ready() -> void:
-	os_ref.register_app(config_app)
+	#os_ref.register_app(config_app)
 	if os_ref.apps_loaded() != Error.OK:
 		os_ref.show_error('Apps are unable to load.')

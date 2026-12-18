@@ -23,7 +23,7 @@ var sun_ref := DirectionalLight3D.new()
 
 var cube_ref := preload('res://addons/bluecube_os/models/cube.glb').instantiate()
 enum CubeState {
-	APPEAR, IDLE, ROTATE_LEFT, ROTATE_RIGHT
+	ERROR, APPEAR, IDLE, ROTATE_LEFT, ROTATE_RIGHT
 }
 var cube_state: CubeState
 
@@ -54,6 +54,9 @@ var playing_sounds: Array[AudioStreamPlayer] = []
 var apps: Array[App] = []
 var current_app: App
 var app_idx := 0
+
+
+var had_error := false
 
 
 func play_sound(sound: String) -> void:
@@ -95,15 +98,21 @@ func _shrink_then_load_app() -> void:
 
 
 func show_error(err: String) -> void:
-	#TODO
+	printerr(err)
+
+	had_error = true
+	set_cube_state(CubeState.ERROR)
+
 	music_player_ref.stop()
 	play_sound('error')
-	printerr(err)
 
 
 func set_cube_state(new_state: CubeState) -> void:
 	cube_state = new_state
 	match new_state:
+		CubeState.ERROR:
+			cube_ref.scale = Vector3.ONE
+			cube_ref.rotation = Vector3.ZERO
 		CubeState.APPEAR:
 			cube_ref.scale.x = 0.0
 			cube_ref.scale.y = 0.0
@@ -204,6 +213,8 @@ func _process(_delta: float) -> void:
 		else:
 			sound.queue_free()
 			playing_sounds.remove_at(sound_idx)
+
+	if had_error: return
 
 	if Input.is_action_just_pressed('ui_accept'):
 		music_player_ref.stop()
