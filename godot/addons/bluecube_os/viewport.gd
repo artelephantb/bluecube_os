@@ -4,6 +4,8 @@ extends SubViewport
 
 const CUBE_ROTATION_SPEED := 4
 
+const APP_SHRINK_GROW_SPEED := 0.2
+
 
 var primary_color := Color.from_ok_hsl(0.7, 1.0, 0.5, 1.0)
 
@@ -76,6 +78,15 @@ func _load_app_idx() -> void:
 
 	model_ref.mesh = current_app.model
 
+func _shrink_then_load_app() -> void:
+	var tween_shrink := get_tree().create_tween()
+	tween_shrink.tween_property(model_ref, 'scale', Vector3.ZERO, APP_SHRINK_GROW_SPEED)
+	tween_shrink.finished.connect(func():
+		_load_app_idx()
+		var tween_grow := get_tree().create_tween()
+		tween_grow.tween_property(model_ref, 'scale', Vector3.ONE, APP_SHRINK_GROW_SPEED)
+	)
+
 
 func show_error(err: String) -> void:
 	#TODO
@@ -98,6 +109,8 @@ func set_cube_state(new_state: CubeState) -> void:
 			tween.tween_property(cube_ref, 'scale:y', 1.0, 0.5)
 			set_cube_state(CubeState.IDLE)
 		CubeState.ROTATE_LEFT:
+			_shrink_then_load_app()
+
 			var tween := get_tree().create_tween()
 			tween.set_trans(Tween.TRANS_QUAD)
 			tween.set_parallel(true)
@@ -112,6 +125,8 @@ func set_cube_state(new_state: CubeState) -> void:
 				set_cube_state(CubeState.IDLE)
 			)
 		CubeState.ROTATE_RIGHT:
+			_shrink_then_load_app()
+
 			var tween := get_tree().create_tween()
 			tween.set_trans(Tween.TRANS_QUAD)
 			tween.set_parallel(true)
