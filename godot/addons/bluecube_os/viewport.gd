@@ -2,9 +2,13 @@ class_name BluecubeOS
 extends SubViewport
 
 
+signal app_started(app_id: StringName)
+
+
 const SUN_ANGLE := -45.0
 
 const CUBE_ROTATION_SPEED := 4
+const CUBE_START_SPEED := 6
 
 const APP_SHRINK_GROW_SPEED := 0.3
 
@@ -23,7 +27,7 @@ var sun_ref := DirectionalLight3D.new()
 
 var cube_ref := preload('res://addons/bluecube_os/models/cube.glb').instantiate()
 enum CubeState {
-	ERROR, APPEAR, IDLE, ROTATE_LEFT, ROTATE_RIGHT
+	ERROR, APPEAR, IDLE, ROTATE_LEFT, ROTATE_RIGHT, STARTING
 }
 var cube_state: CubeState
 
@@ -164,6 +168,19 @@ func set_cube_state(new_state: CubeState) -> void:
 				cube_ref.rotation.z = sin(Time.get_ticks_msec() / 10000.0) * 0.1
 				set_cube_state(CubeState.IDLE)
 			)
+		CubeState.STARTING:
+			turning_cube = true
+
+			var tween := get_tree().create_tween()
+			tween.set_trans(Tween.TRANS_CUBIC)
+			tween.set_parallel(true)
+			tween.tween_property(cube_ref, 'scale', Vector3.ZERO, CUBE_START_SPEED * 0.1)
+			tween.tween_property(cube_ref, 'position:y', 0.0, CUBE_START_SPEED * 0.1)
+			tween.tween_property(cube_ref, 'rotation:y', 5.0, CUBE_START_SPEED * 0.1)
+			tween.tween_property(cube_ref, 'rotation:z', 0.0, CUBE_START_SPEED * 0.1)
+			tween.finished.connect(func():
+				app_started.emit(current_app.id)
+			)
 
 
 func _ready() -> void:
@@ -225,6 +242,7 @@ func _process(_delta: float) -> void:
 	if turning_cube: return
 
 	if Input.is_action_just_pressed('ui_accept'):
+		set_cube_state(CubeState.STARTING)
 		music_player_ref.stop()
 		play_sound('press_start')
 		play_sound('menu_back')

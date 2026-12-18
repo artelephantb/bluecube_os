@@ -10,3 +10,7 @@ func _ready() -> void:
 	os_ref.register_app(config_app)
 	if os_ref.apps_loaded() != Error.OK:
 		os_ref.show_error('Apps are unable to load.')
+
+
+func _on_bluecube_os_app_started(app_id: StringName) -> void:
+	print(app_id)
