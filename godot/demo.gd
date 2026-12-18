@@ -11,6 +11,11 @@ func _ready() -> void:
 	if os_ref.apps_loaded() != Error.OK:
 		os_ref.show_error('Apps are unable to load.')
 
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+
 
 func _on_bluecube_os_app_started(app_id: StringName) -> void:
 	print(app_id)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
