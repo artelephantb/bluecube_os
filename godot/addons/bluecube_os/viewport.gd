@@ -15,6 +15,10 @@ var environment_ref := WorldEnvironment.new()
 var sun_ref := DirectionalLight3D.new()
 
 var cube_ref := preload('res://addons/bluecube_os/models/cube.glb').instantiate()
+enum CubeState {
+	APPEAR, IDLE
+}
+var cube_state: CubeState
 
 var canvas_ref := CanvasLayer.new()
 
@@ -52,6 +56,7 @@ func _ready() -> void:
 	scene.add_child(sun_ref)
 
 	cube_ref.position = Vector3(0.0, 0.0, -2.0)
+	set_cube_state(CubeState.APPEAR)
 	scene.add_child(cube_ref)
 
 	scene.add_child(canvas_ref)
@@ -78,7 +83,7 @@ func _ready() -> void:
 	play_sound('menu_open')
 
 func _process(_delta: float) -> void:
-	animate_cube()
+	process_cube_animation()
 
 	var sound_idx := 0
 	while sound_idx < len(playing_sounds):
@@ -90,11 +95,27 @@ func _process(_delta: float) -> void:
 			playing_sounds.remove_at(sound_idx)
 
 
-func animate_cube() -> void:
-	cube_ref.position.y = sin(Time.get_ticks_msec() / 5000.0) * 0.1
+func set_cube_state(new_state: CubeState) -> void:
+	cube_state = new_state
+	match new_state:
+		CubeState.APPEAR:
+			cube_ref.scale.x = 0.0
+			cube_ref.scale.y = 0.0
 
-	cube_ref.rotation.y = sin(Time.get_ticks_msec() / 5000.0) * 0.2
-	cube_ref.rotation.z = sin(Time.get_ticks_msec() / 10000.0) * 0.1
+			var tween := get_tree().create_tween()
+			tween.set_trans(Tween.TRANS_QUAD)
+			tween.tween_property(cube_ref, 'scale:x', 1.0, 0.2)
+			tween.set_parallel(true)
+			tween.tween_property(cube_ref, 'scale:y', 1.0, 0.5)
+			tween.tween_callback(set_cube_state.bind(CubeState.IDLE))
+
+func process_cube_animation() -> void:
+	match cube_state:
+		CubeState.IDLE:
+			cube_ref.position.y = sin(Time.get_ticks_msec() / 5000.0) * 0.1
+
+			cube_ref.rotation.y = sin(Time.get_ticks_msec() / 5000.0) * 0.2
+			cube_ref.rotation.z = sin(Time.get_ticks_msec() / 10000.0) * 0.1
 
 func play_sound(sound: String) -> void:
 	var player := AudioStreamPlayer.new()
