@@ -1,2 +1,2 @@
 # Bluecube OS
-The fake operating system used for Inside Borders: Disk 2
+The fake console operating system used for Inside Borders: Disk 2
