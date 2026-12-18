@@ -27,6 +27,16 @@ var blur_overlay_ref := ColorRect.new()
 var music := preload('res://addons/bluecube_os/audio/music/waves.mp3')
 var music_player_ref := AudioStreamPlayer.new()
 
+const SOUNDS: Dictionary[String, AudioStream] = {
+	'menu_back': preload('res://addons/bluecube_os/audio/sounds/menu_back.mp3'),
+	'menu_close': preload('res://addons/bluecube_os/audio/sounds/menu_close.mp3'),
+	'menu_open': preload('res://addons/bluecube_os/audio/sounds/menu_open.mp3'),
+	'menu_select': preload('res://addons/bluecube_os/audio/sounds/menu_select.mp3'),
+	'press_start': preload('res://addons/bluecube_os/audio/sounds/press_start.mp3')
+}
+
+var playing_sounds: Array[AudioStreamPlayer] = []
+
 
 func _ready() -> void:
 	own_world_3d = true
@@ -65,9 +75,19 @@ func _ready() -> void:
 	music_player_ref.stream = music
 	add_child(music_player_ref)
 	music_player_ref.play()
+	play_sound('menu_open')
 
 func _process(_delta: float) -> void:
 	animate_cube()
+
+	var sound_idx := 0
+	while sound_idx < len(playing_sounds):
+		var sound := playing_sounds[sound_idx]
+		if sound.playing:
+			sound_idx += 1
+		else:
+			sound.queue_free()
+			playing_sounds.remove_at(sound_idx)
 
 
 func animate_cube() -> void:
@@ -75,3 +95,10 @@ func animate_cube() -> void:
 
 	cube_ref.rotation.y = sin(Time.get_ticks_msec() / 5000.0) * 0.2
 	cube_ref.rotation.z = sin(Time.get_ticks_msec() / 10000.0) * 0.1
+
+func play_sound(sound: String) -> void:
+	var player := AudioStreamPlayer.new()
+	player.stream = SOUNDS[sound]
+	playing_sounds.append(player)
+	add_child(player)
+	player.play()
