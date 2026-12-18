@@ -5,6 +5,8 @@ extends SubViewport
 signal app_started(app_id: StringName)
 
 
+const ICON_SIZE := 64
+
 const SUN_ANGLE := -45.0
 
 const CUBE_ROTATION_SPEED := 4
@@ -34,6 +36,12 @@ var cube_state: CubeState
 var model_ref := MeshInstance3D.new()
 
 var canvas_ref := CanvasLayer.new()
+
+var turn_left_icon_texture := preload('res://addons/bluecube_os/icons/arrow_left.png')
+var turn_left_icon_ref := TextureRect.new()
+
+var turn_right_icon_texture := preload('res://addons/bluecube_os/icons/arrow_right.png')
+var turn_right_icon_ref := TextureRect.new()
 
 var top_bar_ref := PanelContainer.new()
 var app_title_ref := Label.new()
@@ -206,6 +214,12 @@ func _ready() -> void:
 
 	scene.add_child(canvas_ref)
 
+	turn_left_icon_ref.texture = turn_left_icon_texture
+	canvas_ref.add_child(turn_left_icon_ref)
+
+	turn_right_icon_ref.texture = turn_right_icon_texture
+	canvas_ref.add_child(turn_right_icon_ref)
+
 	var top_bar_stylebox := ui_theme_panel_stylebox.duplicate()
 	top_bar_stylebox.border_width_left = 0
 	top_bar_stylebox.border_width_right = 0
@@ -228,6 +242,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	process_cube_animation()
+	process_ui()
 
 	var sound_idx := 0
 	while sound_idx < len(playing_sounds):
@@ -261,3 +276,10 @@ func process_cube_animation() -> void:
 
 			#cube_ref.rotation.y = sin(Time.get_ticks_msec() / 5000.0) * 0.2
 			cube_ref.rotation.z = sin(Time.get_ticks_msec() / 10000.0) * 0.1
+
+func process_ui() -> void:
+	var viewport_size := get_visible_rect().size
+	var viewport_y: float = viewport_size.y / 2.0 - sin(Time.get_ticks_msec() / 5000.0)
+
+	turn_left_icon_ref.position = Vector2(viewport_size.x / 4.0 - ICON_SIZE * 0.5, viewport_y)
+	turn_right_icon_ref.position = Vector2(3 * (viewport_size.x / 4.0) - ICON_SIZE * 0.5, viewport_y)
