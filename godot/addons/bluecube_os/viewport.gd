@@ -225,6 +225,8 @@ func _ready() -> void:
 	turn_right_icon_ref.texture = turn_right_icon_texture
 	canvas_ref.add_child(turn_right_icon_ref)
 
+	canvas_ref.add_child(app_title_ref)
+
 	var top_bar_stylebox := ui_theme_panel_stylebox.duplicate()
 	top_bar_stylebox.border_width_left = 0
 	top_bar_stylebox.border_width_right = 0
@@ -284,10 +286,12 @@ func process_cube_animation() -> void:
 
 func process_ui() -> void:
 	var viewport_size := get_visible_rect().size
-	var viewport_y: float = viewport_size.y / 2.0 - sin(Time.get_ticks_msec() / 5000.0)
+	var viewport_turn_icons_y: float = viewport_size.y / 2.0 - sin(Time.get_ticks_msec() / 5000.0)
 
-	turn_left_icon_ref.position = Vector2(viewport_size.x / 4.0 - ICON_SIZE * 0.5, viewport_y)
-	turn_right_icon_ref.position = Vector2(3 * (viewport_size.x / 4.0) - ICON_SIZE * 0.5, viewport_y)
+	turn_left_icon_ref.position = Vector2(viewport_size.x / 4.0 - ICON_SIZE * 0.5, viewport_turn_icons_y)
+	turn_right_icon_ref.position = Vector2(3 * (viewport_size.x / 4.0) - ICON_SIZE * 0.5, viewport_turn_icons_y)
+
+	app_title_ref.position = Vector2(viewport_size.x / 2.0 - app_title_ref.size.x * 0.5, 4 * (viewport_size.y / 5.0))
 
 	if !time:
 		var time_dict := Time.get_datetime_dict_from_system()
