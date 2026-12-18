@@ -29,3 +29,4 @@ script = ExtResource("3_gxmxl")
 metadata/_custom_type_script = "uid://dtgieof2torxl"
 
 [connection signal="app_started" from="SubViewportContainer/BluecubeOS" to="." method="_on_bluecube_os_app_started"]
+[connection signal="pressed_start" from="SubViewportContainer/BluecubeOS" to="." method="_on_bluecube_os_pressed_start"]

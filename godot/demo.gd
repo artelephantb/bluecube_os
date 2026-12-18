@@ -15,6 +15,12 @@ func _ready() -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 
 
+func _on_bluecube_os_pressed_start(app_id: StringName) -> void:
+	if app_id.begins_with('sys.'):
+		os_ref.show_menu()
+	else:
+		os_ref.start_app()
+
 func _on_bluecube_os_app_started(app_id: StringName) -> void:
 	print(app_id)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

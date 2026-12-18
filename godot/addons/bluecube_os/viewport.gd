@@ -2,6 +2,7 @@ class_name BluecubeOS
 extends SubViewport
 
 
+signal pressed_start(app_id: StringName)
 signal app_started(app_id: StringName)
 
 
@@ -196,6 +197,17 @@ func set_cube_state(new_state: CubeState) -> void:
 			)
 
 
+func start_app() -> void:
+	set_cube_state(CubeState.STARTING)
+	music_player_ref.stop()
+	play_sound('press_start')
+	play_sound('menu_back')
+
+
+func show_menu() -> void:
+	play_sound('menu_open')
+
+
 func _ready() -> void:
 	own_world_3d = true
 
@@ -264,10 +276,7 @@ func _process(_delta: float) -> void:
 	if turning_cube: return
 
 	if Input.is_action_just_pressed('ui_accept'):
-		set_cube_state(CubeState.STARTING)
-		music_player_ref.stop()
-		play_sound('press_start')
-		play_sound('menu_back')
+		pressed_start.emit(current_app.id)
 	elif Input.is_action_just_pressed('ui_left'):
 		set_cube_state(CubeState.ROTATE_LEFT)
 		play_sound('menu_select')

@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_76xk1")
 title = "Config"
-id = &"config"
+id = &"sys.config"
 model = ExtResource("1_woi78")
 metadata/_custom_type_script = "uid://blar633cwo5yf"
