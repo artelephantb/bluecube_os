@@ -72,6 +72,16 @@ func play_sound(sound: String) -> void:
 	player.play()
 
 
+func show_error(err: String) -> void:
+	printerr(err)
+
+	had_error = true
+	set_cube_state(CubeState.ERROR)
+
+	music_player_ref.stop()
+	play_sound('error')
+
+
 func register_app(app: App) -> void:
 	apps.append(app)
 
@@ -100,16 +110,6 @@ func _shrink_then_load_app() -> void:
 		var tween_grow := get_tree().create_tween()
 		tween_grow.tween_property(model_ref, 'scale', Vector3.ONE, APP_SHRINK_GROW_SPEED)
 	)
-
-
-func show_error(err: String) -> void:
-	printerr(err)
-
-	had_error = true
-	set_cube_state(CubeState.ERROR)
-
-	music_player_ref.stop()
-	play_sound('error')
 
 
 func set_cube_state(new_state: CubeState) -> void:
