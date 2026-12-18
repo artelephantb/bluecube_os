@@ -2,9 +2,11 @@ class_name BluecubeOS
 extends SubViewport
 
 
+const SUN_ANGLE := -45.0
+
 const CUBE_ROTATION_SPEED := 4
 
-const APP_SHRINK_GROW_SPEED := 0.2
+const APP_SHRINK_GROW_SPEED := 0.3
 
 
 var primary_color := Color.from_ok_hsl(0.7, 1.0, 0.5, 1.0)
@@ -51,7 +53,7 @@ var playing_sounds: Array[AudioStreamPlayer] = []
 
 var apps: Array[App] = []
 var current_app: App
-var idx := 0
+var app_idx := 0
 
 
 func play_sound(sound: String) -> void:
@@ -73,7 +75,11 @@ func apps_loaded() -> Error:
 	return Error.OK
 
 func _load_app_idx() -> void:
-	current_app = apps[idx]
+	if app_idx == len(apps):
+		app_idx = 0
+	elif app_idx == -1:
+		app_idx = len(apps) - 1
+	current_app = apps[app_idx]
 	app_title_ref.text = current_app.title
 
 	model_ref.mesh = current_app.model
@@ -109,6 +115,7 @@ func set_cube_state(new_state: CubeState) -> void:
 			tween.tween_property(cube_ref, 'scale:y', 1.0, 0.5)
 			set_cube_state(CubeState.IDLE)
 		CubeState.ROTATE_LEFT:
+			app_idx -= 1
 			_shrink_then_load_app()
 
 			var tween := get_tree().create_tween()
@@ -125,6 +132,7 @@ func set_cube_state(new_state: CubeState) -> void:
 				set_cube_state(CubeState.IDLE)
 			)
 		CubeState.ROTATE_RIGHT:
+			app_idx += 1
 			_shrink_then_load_app()
 
 			var tween := get_tree().create_tween()
@@ -153,6 +161,8 @@ func _ready() -> void:
 	environment_ref.environment.background_color = Color.BLACK
 	scene.add_child(environment_ref)
 
+	sun_ref.rotation = Vector3(deg_to_rad(SUN_ANGLE), 0.0, 0.0)
+	sun_ref.light_energy = 0.1
 	scene.add_child(sun_ref)
 
 	cube_ref.position = Vector3(0.0, 0.0, -2.0)
@@ -171,7 +181,6 @@ func _ready() -> void:
 	top_bar_ref.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	canvas_ref.add_child(top_bar_ref)
 
-	app_title_ref.text = 'Test Game'
 	app_title_ref.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	top_bar_ref.add_child(app_title_ref)
 
