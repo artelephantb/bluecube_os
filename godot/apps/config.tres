@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="App" format=3 uid="uid://dk5qfetyifnq7"]
+
+[ext_resource type="Script" uid="uid://blar633cwo5yf" path="res://addons/bluecube_os/app.gd" id="1_76xk1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_woi78"]
+albedo_color = Color(0.25765404, 0.30822417, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_5hfv0"]
+material = SubResource("StandardMaterial3D_woi78")
+
+[resource]
+script = ExtResource("1_76xk1")
+title = "Config"
+id = "sys.config"
+model = SubResource("SphereMesh_5hfv0")
+metadata/_custom_type_script = "uid://blar633cwo5yf"

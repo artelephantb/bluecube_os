@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bvx3t66o36u1t"]
 
+[ext_resource type="Script" uid="uid://bhq3n6kguabjp" path="res://demo.gd" id="1_0bhed"]
 [ext_resource type="Script" uid="uid://dtgieof2torxl" path="res://addons/bluecube_os/viewport.gd" id="3_gxmxl"]
 
 [node name="Demo" type="Control" unique_id=1730148065]
@@ -9,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_0bhed")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=690101724]
 layout_mode = 1

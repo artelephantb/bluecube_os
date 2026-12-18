@@ -23,10 +23,12 @@ enum CubeState {
 }
 var cube_state: CubeState
 
+var model_ref := MeshInstance3D.new()
+
 var canvas_ref := CanvasLayer.new()
 
 var top_bar_ref := PanelContainer.new()
-var game_title_ref := Label.new()
+var app_title_ref := Label.new()
 
 var blur_material := preload('res://addons/bluecube_os/materials/blur.tres')
 var blur_overlay_ref := ColorRect.new()
@@ -35,6 +37,7 @@ var music := preload('res://addons/bluecube_os/audio/music/waves.mp3')
 var music_player_ref := AudioStreamPlayer.new()
 
 const SOUNDS: Dictionary[String, AudioStream] = {
+	'error': preload('res://addons/bluecube_os/audio/sounds/error.mp3'),
 	'menu_back': preload('res://addons/bluecube_os/audio/sounds/menu_back.mp3'),
 	'menu_close': preload('res://addons/bluecube_os/audio/sounds/menu_close.mp3'),
 	'menu_open': preload('res://addons/bluecube_os/audio/sounds/menu_open.mp3'),
@@ -44,65 +47,41 @@ const SOUNDS: Dictionary[String, AudioStream] = {
 
 var playing_sounds: Array[AudioStreamPlayer] = []
 
+var apps: Array[App] = []
+var current_app: App
+var idx := 0
 
-func _ready() -> void:
-	own_world_3d = true
 
-	add_child(scene)
-	scene.add_child(camera_ref)
+func play_sound(sound: String) -> void:
+	var player := AudioStreamPlayer.new()
+	player.stream = SOUNDS[sound]
+	playing_sounds.append(player)
+	add_child(player)
+	player.play()
 
-	environment_ref.environment = Environment.new()
-	environment_ref.environment.background_mode = Environment.BG_COLOR
-	environment_ref.environment.background_color = Color.BLACK
-	scene.add_child(environment_ref)
 
-	scene.add_child(sun_ref)
+func register_app(app: App) -> void:
+	apps.append(app)
 
-	cube_ref.position = Vector3(0.0, 0.0, -2.0)
-	set_cube_state(CubeState.APPEAR)
-	scene.add_child(cube_ref)
+func apps_loaded() -> Error:
+	if len(apps) == 0:
+		return Error.ERR_CANT_ACQUIRE_RESOURCE
 
-	scene.add_child(canvas_ref)
+	_load_app_idx()
+	return Error.OK
 
-	var top_bar_stylebox := ui_theme_panel_stylebox.duplicate()
-	top_bar_stylebox.border_width_left = 0
-	top_bar_stylebox.border_width_right = 0
-	top_bar_stylebox.border_width_top = 0
-	top_bar_ref.add_theme_stylebox_override('panel', top_bar_stylebox)
-	top_bar_ref.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	canvas_ref.add_child(top_bar_ref)
+func _load_app_idx() -> void:
+	current_app = apps[idx]
+	app_title_ref.text = current_app.title
 
-	game_title_ref.text = 'Test Game'
-	game_title_ref.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	top_bar_ref.add_child(game_title_ref)
+	model_ref.mesh = current_app.model
 
-	blur_overlay_ref.set_anchors_preset(Control.PRESET_FULL_RECT)
-	blur_overlay_ref.material = blur_material
-	canvas_ref.add_child(blur_overlay_ref)
 
-	music_player_ref.stream = music
-	add_child(music_player_ref)
-	music_player_ref.play()
-	play_sound('menu_open')
-
-func _process(_delta: float) -> void:
-	process_cube_animation()
-
-	var sound_idx := 0
-	while sound_idx < len(playing_sounds):
-		var sound := playing_sounds[sound_idx]
-		if sound.playing:
-			sound_idx += 1
-		else:
-			sound.queue_free()
-			playing_sounds.remove_at(sound_idx)
-
-	if Input.is_action_just_pressed('ui_left'):
-		set_cube_state(CubeState.ROTATE_LEFT)
-		play_sound('menu_select')
-	elif Input.is_action_just_pressed('ui_right'):
-		set_cube_state(CubeState.ROTATE_RIGHT)
-		play_sound('menu_select')
+func show_error(err: String) -> void:
+	#TODO
+	music_player_ref.stop()
+	play_sound('error')
+	printerr(err)
 
 
 func set_cube_state(new_state: CubeState) -> void:
@@ -147,6 +126,73 @@ func set_cube_state(new_state: CubeState) -> void:
 				set_cube_state(CubeState.IDLE)
 			)
 
+
+func _ready() -> void:
+	own_world_3d = true
+
+	add_child(scene)
+	scene.add_child(camera_ref)
+
+	environment_ref.environment = Environment.new()
+	environment_ref.environment.background_mode = Environment.BG_COLOR
+	environment_ref.environment.background_color = Color.BLACK
+	scene.add_child(environment_ref)
+
+	scene.add_child(sun_ref)
+
+	cube_ref.position = Vector3(0.0, 0.0, -2.0)
+	set_cube_state(CubeState.APPEAR)
+	scene.add_child(cube_ref)
+
+	cube_ref.add_child(model_ref)
+
+	scene.add_child(canvas_ref)
+
+	var top_bar_stylebox := ui_theme_panel_stylebox.duplicate()
+	top_bar_stylebox.border_width_left = 0
+	top_bar_stylebox.border_width_right = 0
+	top_bar_stylebox.border_width_top = 0
+	top_bar_ref.add_theme_stylebox_override('panel', top_bar_stylebox)
+	top_bar_ref.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	canvas_ref.add_child(top_bar_ref)
+
+	app_title_ref.text = 'Test Game'
+	app_title_ref.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	top_bar_ref.add_child(app_title_ref)
+
+	blur_overlay_ref.set_anchors_preset(Control.PRESET_FULL_RECT)
+	blur_overlay_ref.material = blur_material
+	canvas_ref.add_child(blur_overlay_ref)
+
+	music_player_ref.stream = music
+	add_child(music_player_ref)
+	music_player_ref.play()
+	play_sound('menu_open')
+
+func _process(_delta: float) -> void:
+	process_cube_animation()
+
+	var sound_idx := 0
+	while sound_idx < len(playing_sounds):
+		var sound := playing_sounds[sound_idx]
+		if sound.playing:
+			sound_idx += 1
+		else:
+			sound.queue_free()
+			playing_sounds.remove_at(sound_idx)
+
+	if Input.is_action_just_pressed('ui_accept'):
+		music_player_ref.stop()
+		play_sound('press_start')
+		play_sound('menu_back')
+	elif Input.is_action_just_pressed('ui_left'):
+		set_cube_state(CubeState.ROTATE_LEFT)
+		play_sound('menu_select')
+	elif Input.is_action_just_pressed('ui_right'):
+		set_cube_state(CubeState.ROTATE_RIGHT)
+		play_sound('menu_select')
+
+
 func process_cube_animation() -> void:
 	match cube_state:
 		CubeState.IDLE:
@@ -154,10 +200,3 @@ func process_cube_animation() -> void:
 
 			#cube_ref.rotation.y = sin(Time.get_ticks_msec() / 5000.0) * 0.2
 			cube_ref.rotation.z = sin(Time.get_ticks_msec() / 10000.0) * 0.1
-
-func play_sound(sound: String) -> void:
-	var player := AudioStreamPlayer.new()
-	player.stream = SOUNDS[sound]
-	playing_sounds.append(player)
-	add_child(player)
-	player.play()
