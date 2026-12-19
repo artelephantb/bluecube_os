@@ -270,6 +270,7 @@ func _ready() -> void:
 	turn_right_icon_ref.texture = turn_right_icon_texture
 	canvas_ref.add_child(turn_right_icon_ref)
 
+	app_title_ref.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	canvas_ref.add_child(app_title_ref)
 
 	var top_bar_stylebox := ui_theme_panel_stylebox.duplicate()
