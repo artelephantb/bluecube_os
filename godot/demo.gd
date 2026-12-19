@@ -3,12 +3,16 @@ extends Control
 
 @onready var os_ref := $'SubViewportContainer/BluecubeOS'
 
-@onready var config_app := preload('res://apps/config.tres')
-@onready var config_menu := preload('res://apps/config_menu.tscn')
+@onready var config_app := preload('res://apps/config/config.tres')
+@onready var config_menu := preload('res://apps/config/config_menu.tscn')
+
+@onready var play_app := preload('res://apps/play/play.tres')
 
 
 func _ready() -> void:
 	os_ref.register_app(config_app)
+	os_ref.register_app(play_app)
+
 	if os_ref.apps_loaded() != Error.OK:
 		os_ref.show_error('Apps are unable to load.')
 

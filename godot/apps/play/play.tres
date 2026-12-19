@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="App" format=3 uid="uid://30e7pnmsamcn"]
+
+[ext_resource type="Script" uid="uid://blar633cwo5yf" path="res://addons/bluecube_os/app.gd" id="1_d8lsk"]
+[ext_resource type="ArrayMesh" uid="uid://dvg0ta26irbc8" path="res://apps/play/play.res" id="1_du13m"]
+
+[resource]
+script = ExtResource("1_d8lsk")
+title = "Play"
+id = &"play"
+model = ExtResource("1_du13m")
+metadata/_custom_type_script = "uid://blar633cwo5yf"

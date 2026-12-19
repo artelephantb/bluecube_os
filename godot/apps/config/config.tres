@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="App" format=3 uid="uid://dk5qfetyifnq7"]
 
 [ext_resource type="Script" uid="uid://blar633cwo5yf" path="res://addons/bluecube_os/app.gd" id="1_76xk1"]
-[ext_resource type="ArrayMesh" uid="uid://be1kuish406i8" path="res://apps/config.res" id="1_woi78"]
+[ext_resource type="ArrayMesh" uid="uid://be1kuish406i8" path="res://apps/config/config.res" id="1_woi78"]
 
 [resource]
 script = ExtResource("1_76xk1")
