@@ -77,6 +77,8 @@ var apps: Array[App] = []
 var current_app: App
 var app_idx := 0
 
+var menus: Array[Control] = []
+
 var turning_cube := false
 
 var had_error := false
@@ -222,9 +224,21 @@ func start_app() -> void:
 	play_sound('menu_back')
 
 
-func show_menu() -> void:
-	set_cube_state(CubeState.DISAPPEAR)
+func open_menu(menu: Control) -> void:
+	if len(menus) != 0:
+		menus[-1].hide()
+	menus.append(menu)
+	canvas_ref.add_child(menu)
+
+	if cube_state != CubeState.DISAPPEAR:
+		set_cube_state(CubeState.DISAPPEAR)
 	play_sound('menu_open')
+
+func close_menu() -> void:
+	menus.pop_back().queue_free()
+	if len(menus) == 0:
+		set_cube_state(CubeState.APPEAR)
+	play_sound('menu_close')
 
 
 func _ready() -> void:
