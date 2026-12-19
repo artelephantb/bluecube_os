@@ -286,6 +286,7 @@ func _ready() -> void:
 
 	blur_overlay_ref.set_anchors_preset(Control.PRESET_FULL_RECT)
 	blur_overlay_ref.material = blur_material
+	blur_overlay_ref.z_index = 1
 	canvas_ref.add_child(blur_overlay_ref)
 
 	music_player_ref.stream = music
